@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #1d5fcc;
+  --navy: #0a2149;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply font-sans antialiased text-slate-800;
+  background: #061733;
+}
+
+/* ── App column (mobile-first, centered on desktop) ── */
+.app-bg {
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(29, 95, 204, 0.35), transparent 60%),
+    radial-gradient(1000px 700px at 110% 110%, rgba(14, 165, 233, 0.22), transparent 55%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 16px),
+    #061733;
+}
+.app-column {
+  @apply mx-auto flex h-dvh w-full max-w-[480px] flex-col overflow-hidden bg-[#F3F6FC] relative;
+  box-shadow: 0 0 80px rgba(2, 12, 32, 0.6);
+}
+
+/* ── Blue textures ── */
+.hero-gradient { background: linear-gradient(165deg, #0a2149 0%, #123a80 52%, #1d5fcc 100%); }
+.hero-gradient-soft { background: linear-gradient(160deg, #123a80 0%, #1d5fcc 70%, #3e7be8 100%); }
+.texture-dots { background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.1px, transparent 1.1px); background-size: 18px 18px; }
+.texture-dots-blue { background-image: radial-gradient(rgba(29, 95, 204, 0.13) 1.1px, transparent 1.1px); background-size: 16px 16px; }
+.texture-diagonal { background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 14px); }
+.texture-grid { background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 26px 26px; }
+.texture-topo { background-image: repeating-radial-gradient(circle at 85% -20%, rgba(255,255,255,0.07) 0 1.5px, transparent 1.5px 26px); }
+.texture-waves {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 14c15-12 30-12 45 0s30 12 45 0 30-12 45 0' fill='none' stroke='rgba(255,255,255,0.09)' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: 120px 28px;
+}
+.texture-waves-blue {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 14c15-12 30-12 45 0s30 12 45 0 30-12 45 0' fill='none' stroke='rgba(29,95,204,0.12)' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: 120px 28px;
+}
+
+/* ── Components ── */
+.card { @apply rounded-3xl bg-white shadow-card; }
+.input {
+  @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-[15px] text-slate-800 outline-none transition placeholder:text-slate-400;
+}
+.input:focus { @apply border-brand-400 ring-4 ring-brand-100; }
+.input-icon { @apply pl-11; }
+.label { @apply mb-1.5 block text-[13px] font-semibold text-slate-600; }
+.chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold; }
+
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-2xl font-bold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none; }
+.btn-primary { @apply btn text-white shadow-float; background: linear-gradient(135deg, #1d5fcc, #174aa6 60%, #123a80); }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-secondary { @apply btn bg-brand-50 text-brand-600 border border-brand-100 hover:bg-brand-100; }
+.btn-ghost { @apply btn text-slate-600 hover:bg-slate-100; }
+.btn-danger { @apply btn bg-red-50 text-red-600 border border-red-100 hover:bg-red-100; }
+.btn-white { @apply btn bg-white text-brand-700 shadow-card hover:bg-brand-50; }
+
+.nav-item { @apply flex flex-1 flex-col items-center gap-0.5 py-2 text-[10px] font-bold text-slate-400 transition; }
+.nav-item.active { @apply text-brand-600; }
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Ticket perforation */
+.ticket-notch { position: relative; }
+.ticket-notch::before, .ticket-notch::after {
+  content: ''; position: absolute; width: 22px; height: 22px; border-radius: 50%;
+  background: #f3f6fc; top: -11px;
+}
+.ticket-notch::before { left: -11px; }
+.ticket-notch::after { right: -11px; }
+
+/* OTP boxes */
+.otp-box { @apply w-11 rounded-xl border-2 border-slate-200 bg-white text-center text-xl font-extrabold text-brand-700 outline-none transition; height: 52px; }
+.otp-box:focus { @apply border-brand-500 ring-4 ring-brand-100; }
+
+/* Map bus pulse */
+@keyframes mapPulse { 0% { r: 7; opacity: .55; } 100% { r: 18; opacity: 0; } }
+.bus-pulse { animation: mapPulse 1.8s ease-out infinite; }
+@keyframes routeFlow { to { stroke-dashoffset: -28; } }
+.route-flow { animation: routeFlow 1.6s linear infinite; }
+
+/* Print: only the ticket */
+@media print {
+  body { background: #fff !important; }
+  body * { visibility: hidden; }
+  #ticket-print, #ticket-print * { visibility: visible; }
+  #ticket-print { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none !important; }
+  .no-print { display: none !important; }
+}
